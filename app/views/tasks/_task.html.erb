@@ -1,11 +1,11 @@
-<div class="task">
+<div id="<%= dom_id(task) %>" class="task">
   <h3><%= task.title %></h3>
   <p><%= task.description %></p>
   <small>Created <%= task.created_at.strftime("%b %d, %Y") %></small>
   
   <!-- Status section -->
   <div class="status-section">
-    <%= render "status_display", task: task %>
+    <%= render "tasks/status_display", task: task %>
   </div>
   
   <%= button_to "Delete", task_path(task), method: :delete, 
