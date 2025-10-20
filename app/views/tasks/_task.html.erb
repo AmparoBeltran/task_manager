@@ -1,12 +1,21 @@
-<div id="<%= dom_id task %>">
-  <p>
-    <strong>Title:</strong>
-    <%= task.title %>
-  </p>
-
-  <p>
-    <strong>Description:</strong>
-    <%= task.description %>
-  </p>
-
+<div class="task">
+  <h3><%= task.title %></h3>
+  <p><%= task.description %></p>
+  <small>Created <%= task.created_at.strftime("%b %d, %Y") %></small>
+  
+  <!-- Status section with Turbo Frame -->
+  <div class="status-section">
+    <%= turbo_frame_tag dom_id(task, :status) do %>
+      <div class="status-display">
+        <strong>Status:</strong> 
+        <span class="status-value"><%= task.status.presence || "To Do" %></span>
+        <%= link_to "Edit", edit_task_path(task), 
+            data: { turbo_frame: dom_id(task, :status) }, 
+            class: "btn btn-link btn-sm" %>
+      </div>
+    <% end %>
+  </div>
+  
+  <%= button_to "Delete", task_path(task), method: :delete, 
+      data: { confirm: "Are you sure?" } %>
 </div>
