@@ -3,6 +3,8 @@
 <h1>Tasks</h1>
 
 <div id="tasks">
+  <%= turbo_stream_from "tasks" %>
+  
   <% @tasks.each do |task| %>
     <%= render task %>
     <p>

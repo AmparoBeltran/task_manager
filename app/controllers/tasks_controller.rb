@@ -8,7 +8,10 @@ class TasksController < ApplicationController
 
   # GET /tasks/1 or /tasks/1.json
   def show
+    @task = Task.find(params[:id])
+    render partial: "status_display", locals: { task: @task }
   end
+  
 
   # GET /tasks/new
   def new
@@ -41,7 +44,7 @@ class TasksController < ApplicationController
     @task = Task.find(params[:id])
 
     if @task.update(task_params)
-      render partial: "status display", locals: { task: @task}
+      render partial: "status_display", locals: { task: @task}
 
     else
       render partial: "edit_status", locals: {task: @task }, status: unprocessable_entity

@@ -1,0 +1,9 @@
+<%= turbo_frame_tag dom_id(task, :status) do %>
+  <div class="status-display">
+    <strong>Status:</strong> 
+    <span class="status-value"><%= task.status.presence || "To Do" %></span>
+    <%= link_to "Edit", edit_task_path(task), 
+        data: { turbo_frame: dom_id(task, :status) }, 
+        class: "btn btn-link btn-sm" %>
+  </div>
+<% end %>
